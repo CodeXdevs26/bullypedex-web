@@ -51,7 +51,7 @@ export function FeaturedEventCard({ event }: { event: EventItem }) {
 
 function DesktopFeaturedCard({ event }: { event: EventItem }) {
   return (
-    <article className="grid grid-cols-[minmax(0,376px)_minmax(0,1fr)] gap-6 rounded-2xl border border-[#d9dee8] bg-white p-[15px]">
+    <article className="card-lift grid grid-cols-[minmax(0,376px)_minmax(0,1fr)] gap-6 rounded-2xl border border-[#d9dee8] bg-white p-[15px]">
       <div className="flex flex-col gap-[15px]">
         <div className="relative aspect-[376/333] overflow-hidden rounded-xl">
           <Image
@@ -122,7 +122,7 @@ function DesktopFeaturedCard({ event }: { event: EventItem }) {
 function CompactFeaturedCard({ event }: { event: EventItem }) {
   const c = compactCopy(event);
   return (
-    <article className="grid gap-5 rounded-xl border border-[#d6d8e1] bg-white p-[11px] sm:grid-cols-[281px_minmax(0,1fr)]">
+    <article className="card-lift grid gap-5 rounded-xl border border-[#d6d8e1] bg-white p-[11px] sm:grid-cols-[281px_minmax(0,1fr)]">
       <div className="flex flex-col gap-[17px]">
         <div className="relative h-[289px] overflow-hidden rounded-lg">
           <Image

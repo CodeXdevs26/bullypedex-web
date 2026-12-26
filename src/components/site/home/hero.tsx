@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type React from "react";
 import { AppBadges } from "../app-badges";
 
 const highlights = [
@@ -34,16 +35,22 @@ export function HomeHero() {
       <div className="grid items-center gap-10 lg:grid-cols-[570fr_620fr] lg:gap-14">
         <div className="flex flex-col gap-8 md:gap-10">
           <div className="flex flex-col gap-5">
-            <h1 className="font-jakarta text-[34px] leading-[1.1] font-extrabold tracking-[-0.03em] text-[#030712] sm:text-[44px] xl:text-[54px]">
+            <h1 className="rise font-jakarta text-[34px] leading-[1.1] font-extrabold tracking-[-0.03em] text-[#030712] sm:text-[44px] xl:text-[54px]">
               Register Your Dog.
               <br />
               <span className="text-brand">Preserve Their Legacy.</span>
             </h1>
-            <p className="max-w-[512px] font-jakarta text-base leading-[1.6] text-ink-muted md:text-lg">
+            <p
+              style={{ "--d": "90ms" } as React.CSSProperties}
+              className="rise max-w-[512px] font-jakarta text-base leading-[1.6] text-ink-muted md:text-lg"
+            >
               Document your dog's pedigree and receive professionally prepared
               registration paperwork from Bully Pedex.
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1 md:gap-4">
+            <div
+              style={{ "--d": "180ms" } as React.CSSProperties}
+              className="rise flex flex-wrap items-center gap-3 pt-1 md:gap-4"
+            >
               <Link
                 href="/registry"
                 className="inline-flex h-[50px] items-center gap-2.5 rounded-[10px] bg-brand px-6 text-[17px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(67,37,245,0.7)] transition-colors hover:bg-brand-hover"
@@ -60,13 +67,20 @@ export function HomeHero() {
               </Link>
             </div>
           </div>
-          <div id="download-app" className="flex scroll-mt-28 flex-col gap-3.5">
+          <div
+            id="download-app"
+            style={{ "--d": "270ms" } as React.CSSProperties}
+            className="rise flex scroll-mt-28 flex-col gap-3.5"
+          >
             <p className="text-base text-ink-muted">Join Our New App</p>
             <AppBadges />
           </div>
         </div>
 
-        <div className="relative">
+        <div
+          style={{ "--d": "150ms" } as React.CSSProperties}
+          className="rise relative"
+        >
           <div className="absolute -inset-6 -z-10 rounded-[40px] bg-[radial-gradient(closest-side,#eeeaff,transparent)]" />
           <Image
             src="/cert-deebo.webp"
@@ -75,13 +89,16 @@ export function HomeHero() {
             height={1311}
             priority
             sizes="(min-width: 1024px) 620px, 100vw"
-            className="h-auto w-full"
+            className="float-soft h-auto w-full"
           />
         </div>
       </div>
 
       {/* Feature highlights bar */}
-      <div className="mt-10 border-t border-[#efedf7] pt-8 pb-4 md:mt-4">
+      <div
+        style={{ "--d": "360ms" } as React.CSSProperties}
+        className="rise mt-10 border-t border-[#efedf7] pt-8 pb-4 md:mt-4"
+      >
         <div className="grid gap-6 px-0 sm:grid-cols-3 md:px-6">
           {highlights.map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex items-center gap-4">

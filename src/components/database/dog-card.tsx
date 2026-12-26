@@ -66,7 +66,7 @@ export function DogCard({
     </>
   );
   return (
-    <article className="relative flex flex-col items-center rounded-3xl border-[1.25px] border-[#e5e7eb] bg-white px-4 pt-9 pb-7 sm:px-8">
+    <article className="card-lift relative flex flex-col items-center rounded-3xl border-[1.25px] border-[#e5e7eb] bg-white px-4 pt-9 pb-7 sm:px-8">
       <span
         className={cn(
           "absolute top-4 right-3 rounded-[10px] px-[7px] py-[5px] text-[15px] leading-[22px] font-bold text-white",

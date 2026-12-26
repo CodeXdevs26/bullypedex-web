@@ -47,7 +47,7 @@ export default function Package({
           return (
             <article
               key={pkg.type}
-              className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-100 bg-white p-7 shadow-[0_4px_24px_rgba(0,0,0,0.06)]"
+              className="card-lift flex flex-col justify-between gap-5 rounded-2xl border border-slate-100 bg-white p-7 shadow-[0_4px_24px_rgba(0,0,0,0.06)]"
             >
               <div className="flex flex-col gap-[11px]">
                 <h3 className="text-lg leading-7 font-bold text-ink">

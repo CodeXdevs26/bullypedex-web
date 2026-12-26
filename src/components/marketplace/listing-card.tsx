@@ -77,7 +77,7 @@ export function ListingCard({
 }) {
   const href = `/marketplace/${listing.id}`;
   return (
-    <article className="relative flex flex-col rounded-[14px] border border-[#eaecf0] bg-white p-2 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-shadow hover:shadow-[0_8px_24px_rgba(67,37,245,0.10)]">
+    <article className="card-lift relative flex flex-col rounded-[14px] border border-[#eaecf0] bg-white p-2 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
       <Link
         href={href}
         aria-label={`View ${listing.name}`}
