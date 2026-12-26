@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Antonio, Inter, Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import {
+  Antonio,
+  Black_Ops_One,
+  Inter,
+  Plus_Jakarta_Sans,
+  Poppins,
+} from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { SessionProvider } from "@/lib/session";
@@ -19,6 +25,13 @@ const poppins = Poppins({
 const antonio = Antonio({
   subsets: ["latin"],
   variable: "--font-antonio-family",
+});
+
+// Display face of bullypedex.com, used for the website's main headings (single weight).
+const blackOps = Black_Ops_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-blackops-family",
 });
 
 export const metadata: Metadata = {
@@ -42,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         jakarta.variable,
         antonio.variable,
         poppins.variable,
+        blackOps.variable,
       )}
     >
       <body className="min-h-full flex flex-col">

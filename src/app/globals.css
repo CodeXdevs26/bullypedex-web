@@ -228,6 +228,7 @@
   --font-jakarta: var(--font-jakarta-family);
   --font-antonio: var(--font-antonio-family);
   --font-poppins: var(--font-poppins-family);
+  --font-blackops: var(--font-blackops-family);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
 
@@ -459,4 +460,13 @@ html.lenis body {
     translate: 0 0;
     scale: 0.98;
   }
+}
+
+/* Website headings use the brand display face (Black Ops One has one weight, so no bold). */
+.page-enter :is(h1, h2, h3),
+.display-headings :is(h1, h2, h3),
+footer :is(h2, h3) {
+  font-family: var(--font-blackops-family), system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
 }
