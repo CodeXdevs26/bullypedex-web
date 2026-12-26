@@ -72,10 +72,11 @@ export default function AboutPage() {
               </p>
             </div>
             <Image
-              src="/cert-deebo.webp"
+              src="/cert-deebo.png"
               alt="Official Bully Pedex pedigree certificate"
-              width={1847}
-              height={1311}
+              width={620}
+              height={439}
+              unoptimized
               priority
               sizes="(min-width: 1024px) 600px, 100vw"
               className="h-auto w-full"

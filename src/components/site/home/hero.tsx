@@ -83,10 +83,11 @@ export function HomeHero() {
         >
           <div className="absolute -inset-6 -z-10 rounded-[40px] bg-[radial-gradient(closest-side,#eeeaff,transparent)]" />
           <Image
-            src="/cert-deebo.webp"
+            src="/cert-deebo.png"
             alt="Official three generation Bully Pedex pedigree certificate"
-            width={1847}
-            height={1311}
+            width={620}
+            height={439}
+            unoptimized
             priority
             sizes="(min-width: 1024px) 620px, 100vw"
             className="float-soft h-auto w-full"
