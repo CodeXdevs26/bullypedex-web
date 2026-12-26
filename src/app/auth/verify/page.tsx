@@ -1,25 +1,15 @@
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { MailSearch } from 'lucide-react'
-import Image from 'next/image'
-import Link from 'next/link'
-import React from 'react'
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { AuthCard } from "@/components/site/auth/auth-card";
+import { VerifyForm } from "@/components/site/auth/verify-form";
 
-export default function Page() {
-    return (
-        <Card className="w-full max-w-md">
-            <CardHeader>
-                <div className="p-3 border rounded-full aspect-square w-min mx-auto">
-                    <MailSearch className="size-10 text-primary" />
-                </div>
-                <CardTitle className="text-2xl text-center font-bold">Check Your Email</CardTitle>
-                <CardDescription>We’ve sent a 6 digit verification code to you@example.com.</CardDescription>
-            </CardHeader>
-            <CardContent>
+export const metadata: Metadata = { title: "Verify Email" };
 
-            </CardContent>
-        </Card>
-    )
+export default function VerifyPage() {
+  // VerifyForm reads ?flow= and ?email= with useSearchParams, which needs a Suspense boundary.
+  return (
+    <Suspense fallback={<AuthCard className="h-[556px] animate-pulse" />}>
+      <VerifyForm />
+    </Suspense>
+  );
 }

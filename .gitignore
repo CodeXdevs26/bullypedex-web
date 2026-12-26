@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local design material (large PDFs, Figma cache) and the stray npm lockfile
+/public/design/*.pdf
+/figma-cache/
+/package-lock.json
+/bullypedex-web.zip

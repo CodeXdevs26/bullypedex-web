@@ -1,99 +1,112 @@
-"use client"
-import React from 'react'
-import { Card, CardContent, CardFooter, CardTitle } from '../ui/card'
-import { ArrowUpRight, CheckIcon, } from 'lucide-react'
-import { Button } from '../ui/button'
-import { cn } from '@/lib/utils'
-import AuthGuard from '../extra/auth-guard'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../ui/dialog'
+"use client";
 
-const packages = [
-    {
-        id: 1,
-        label: "Permanent Registration",
-        amount: "$40",
-        description: "Three generation pedigree with official registration paperwork.",
-        premium: false,
-        items: [
-            "Official Bully Pedex registration",
-            "Three generation pedigree",
-            "Professionally prepared paperwork",
-            "Mailed to you"
-        ]
-    },
-    {
-        id: 2,
-        label: "Litter Registration",
-        amount: "$60",
-        description: "Register an entire litter with one application.",
-        premium: false,
-        items: [
-            "Litter pedigree registration",
-            "Multiple puppies on one application",
-            "Professionally prepared paperwork",
-            "Mailed to you"
-        ]
-    },
-    {
-        id: 3,
-        label: "Single Registration",
-        amount: "$149",
-        description: "For dogs without available lineage information.",
-        premium: true,
-        items: [
-            "Single dog registration",
-            "Perfect for pets or unknown lineage",
-            "Professionally prepared paperwork",
-            "Mailed to you"
-        ]
-    }
-]
+/**
+ * "Choose the Right Registration." pricing cards (Figma "select package", 44089:14270 / 44403:17045).
+ * Used on the homepage and on /registry. Signed-in users go to the "how it works"
+ * modal for the chosen type; signed-out users get the sign-in prompt.
+ */
+import { ArrowRightIcon, CheckIcon } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { SignInGate } from "@/components/registry/sign-in-gate";
+import { Button } from "@/components/ui/button";
+import { REGISTRATION_PACKAGES } from "@/lib/mock/core";
+import { typeToSlug } from "@/lib/mock/registry";
+import { useSession } from "@/lib/session";
+import { cn } from "@/lib/utils";
 
-const containerRef = React.createRef<HTMLDivElement | null>();
+export default function Package({
+  className,
+  headingAs: Heading = "h2",
+}: {
+  className?: string;
+  headingAs?: "h1" | "h2";
+}) {
+  const { user } = useSession();
+  const [gateOpen, setGateOpen] = useState(false);
 
-export default function Package() {
-    const containerRef = React.useRef<HTMLDivElement>(null)
+  return (
+    <section
+      className={cn(
+        "container-site flex w-full flex-col items-center gap-10 py-16 lg:py-24",
+        className,
+      )}
+    >
+      <Heading className="text-center text-[28px] leading-10 font-extrabold tracking-[-0.9px] text-ink md:text-4xl">
+        Choose the Right Registration.
+      </Heading>
 
-    return (
-        <section
-            ref={containerRef}
-            className="relative flex w-full flex-col items-center gap-4 bg-transparent px-6 py-16 lg:px-[4%] lg:py-36 xl:px-[6%]"
-        >
-            <h2 className="text-center text-xl font-bold sm:text-3xl lg:text-4xl">Choose the Right Registration.</h2>
-
-
-            <div className="z-20 grid w-full max-w-none grid-cols-3 gap-2 pt-6 lg:mt-0 lg:gap-4 lg:pt-12">
-                {packages.map((pkg) => (
-                    <Card
-                        key={pkg.id}
-                        className={cn(
-                            "rounded-xl border-0! outline-0 ring-0 shadow-lg lg:rounded-4xl",
-                        )}
+      <div className="grid w-full max-w-[1152px] grid-cols-1 gap-6 md:grid-cols-3 md:gap-4 lg:gap-8">
+        {REGISTRATION_PACKAGES.map((pkg) => {
+          const slug = typeToSlug(pkg.type);
+          const cta = (
+            <>
+              Register Now <ArrowRightIcon className="size-3.5" />
+            </>
+          );
+          return (
+            <article
+              key={pkg.type}
+              className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-100 bg-white p-7 shadow-[0_4px_24px_rgba(0,0,0,0.06)]"
+            >
+              <div className="flex flex-col gap-[11px]">
+                <h3 className="text-lg leading-7 font-bold text-ink">
+                  {pkg.title}
+                </h3>
+                <p className="flex items-baseline gap-2">
+                  <span className="text-4xl leading-10 font-extrabold tracking-[-0.9px] text-ink">
+                    ${pkg.price}
+                  </span>
+                  <span className="text-sm leading-5 font-medium text-ink-muted italic">
+                    + shipping
+                  </span>
+                </p>
+                <p className="text-[13px] leading-[21px] text-ink-muted">
+                  {pkg.description}
+                </p>
+                <ul className="flex flex-col gap-3.5 py-3">
+                  {pkg.features.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-start gap-3 text-[13px] leading-[19.5px] font-medium text-slate-700"
                     >
-                        <CardContent className="gap-1 px-2 py-2 md:gap-3 md:px-6 md:py-6">
-                            <CardTitle className="text-[0.55rem] font-bold leading-tight md:text-xl">{pkg.label}</CardTitle>
-                            <p className="text-sm font-semibold md:text-4xl">{pkg.amount}  <sub className="text-[0.4rem] font-semibold text-muted-foreground italic md:text-sm">+ shipping</sub></p>
-                            <p className="text-[0.4rem] leading-tight text-muted-foreground md:text-base">{pkg.description}</p>
-                            <ul className="mt-2 space-y-2 md:mt-4 md:space-y-6">
-                                {pkg.items.map((item, index) => (
-                                    // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
-                                    <li key={index} className="flex items-start gap-1 text-[0.4rem] leading-tight md:items-center md:gap-2 md:text-base">
-                                        <CheckIcon className="mt-0.5 size-2 shrink-0 text-primary md:mt-0 md:size-4" />
-                                        {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </CardContent>
-                        <CardFooter className="px-2 pb-2 md:px-6 md:pb-6">
-                            <AuthGuard withApp>
-                                <Button className="h-5 w-full rounded-md px-1 text-[0.4rem] md:h-auto md:rounded-xl md:py-5 md:text-base">
-                                    Register Now <ArrowUpRight />
-                                </Button>
-                            </AuthGuard>
-                        </CardFooter>
-                    </Card>
-                ))}
-            </div>
-        </section >
-    )
+                      <CheckIcon
+                        className="mt-0.5 size-[18px] shrink-0 text-brand"
+                        strokeWidth={2.25}
+                      />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {user ? (
+                <Button
+                  asChild
+                  className="h-11 w-full rounded-xl text-sm font-semibold shadow-xs"
+                >
+                  <Link href={`/registry/how-it-works/${slug}`}>{cta}</Link>
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={() => setGateOpen(true)}
+                  className="h-11 w-full rounded-xl text-sm font-semibold shadow-xs"
+                >
+                  {cta}
+                </Button>
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      <SignInGate
+        open={gateOpen}
+        onOpenChange={setGateOpen}
+        message="You need a free account to register a dog"
+        backLabel="Back to pricing"
+        downloadApp
+      />
+    </section>
+  );
 }
