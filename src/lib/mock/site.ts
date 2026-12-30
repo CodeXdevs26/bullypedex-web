@@ -32,6 +32,12 @@ export const APP_LINKS = {
   ios: "https://apps.apple.com/app/bully-pedex/id0000000000",
 };
 
+/**
+ * Whether each store listing is published. Neither is yet (both links return 404), so the
+ * badges say "coming soon". Set a store to true, and its real link above, once it is live.
+ */
+export const APP_LIVE = { android: false, ios: false };
+
 /* ------------------------------------------------------------------ */
 /* Resources                                                           */
 /* ------------------------------------------------------------------ */

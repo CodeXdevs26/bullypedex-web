@@ -122,7 +122,7 @@ function DownloadAppButton({ className }: { className?: string }) {
 }
 
 /**
- * Site header (Figma: logo 103x61, Inter 16 links, active link in brand, "Sign in" + "Download App").
+ * Site header (Figma: logo 103x61, enlarged 25% after client feedback; Inter 16 links, active link in brand, "Sign in" + "Download App").
  * Fixed; pages under (view) offset their content by h-16 / md:h-24.
  */
 export default function Navbar() {
@@ -135,7 +135,7 @@ export default function Navbar() {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 z-50 h-16 w-full bg-white/95 backdrop-blur-md transition-shadow md:h-24",
+        "fixed top-0 left-0 z-50 h-16 w-full bg-white transition-shadow md:h-24",
         scrolled && "shadow-[0_6px_24px_-12px_rgba(16,13,37,0.18)]",
       )}
     >
@@ -144,9 +144,9 @@ export default function Navbar() {
         <Link href="/" aria-label="Bully Pedex home" className="shrink-0">
           <Image
             src="/icon.webp"
-            className="h-10 w-auto object-contain md:h-[61px]"
-            height={61}
-            width={92}
+            className="h-[50px] w-auto object-contain md:h-[76px]"
+            height={76}
+            width={115}
             alt="Bully Pedex"
             priority
           />

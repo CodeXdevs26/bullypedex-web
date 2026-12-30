@@ -90,3 +90,18 @@ These were open questions. They were settled as follows; each is a one-line chan
 9. **S06 "interactive preview" cards.** Not built as screens. They are Figma prototype stand-ins; the app already has the real behaviour (download dialog, newsletter toast, share link, contact confirmation, search).
 10. **Resources page.** Filter counts, photo badges and the filter card were removed to match the design. The grid/list toggle was kept because it is a working feature.
 11. **Public listing detail.** "Illustrative listing · Design preview" and the sample note are kept as designed while the data is demo data. Remove them when real listings go live.
+
+## Client review of the homepage (Dec 29, 2026)
+
+Changes made on the client's feedback; where they differ from the V2 design, the feedback wins.
+
+- **Header** — logo 25% larger in the same header height (less white space); header background is now solid white.
+- **Headline** — "Register Your Dog / Preserve Their Legacy", no periods, Plus Jakarta Sans extra bold. The stencil display font was removed from the whole site.
+- **Description** — "Register your dog and receive official registration paperwork and a professionally prepared digital pedigree at no additional cost."
+- **Buttons** — "Register a Dog" (solid) and "Explore Dog Database" (outlined), same width, no icons.
+- **App section** — "Download the Bully Pedex App", centred on phones, both badges the same size. Each badge links to its store only when `APP_LIVE` in `src/lib/mock/site.ts` marks the listing as published; both store links return 404 today, so the badges say "coming soon".
+- **Certificate** — heading "Your Dog. Your Bloodline. Your Legacy." with the free-pedigree line above it; the certificate opens enlarged.
+- **Order** — hero, packages, Why Choose Bully Pedex (new, six benefits), breeds, then steps, benefits, difference, app promo (not listed in the review, kept lower), testimonials, FAQ, closing statement, customer support (new).
+- **Testimonials** — the homepage section shows approved testimonials only, so it stays hidden until one is approved.
+
+Open: the header overlapping the headline could not be reproduced at 360–390 px; a screenshot or the device model is needed if it still happens.

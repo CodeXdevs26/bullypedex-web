@@ -11,7 +11,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main className="display-headings grid min-h-dvh w-full lg:grid-cols-[510px_1fr]">
+    <main className="grid min-h-dvh w-full lg:grid-cols-[510px_1fr]">
       {/* Brand panel */}
       <aside className="relative isolate flex flex-col overflow-hidden bg-brand px-6 py-6 text-white lg:px-[50px] lg:pt-16 lg:pb-16">
         <div className="pointer-events-none absolute -top-24 -left-24 -z-10 size-[263px] rounded-full bg-[#fbe9cf] opacity-50 blur-[110px]" />
